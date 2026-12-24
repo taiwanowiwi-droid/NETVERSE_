@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NETVERSE — Network • Technology • Knowledge</title>
+<!-- Tailwind CSS -->
+
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Lucide Icons -->
+
+<!-- Mozilla PDF.js (PDF Reader Internal) -->
+
+
+
+
+<script src="https://cdn.tailwindcss.com"></script><script src="https://unpkg.com/lucide@latest"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><link href="./css/style.css" rel="stylesheet"/></head>
+<body class="min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<button class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none" onclick="navigate('beranda')">
+<!-- Logo NETVERSE Blue Flame Phoenix -->
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F2A5F] via-[#1D64C8] to-[#38BDF8] text-white flex items-center justify-center shadow-md shadow-blue-500/25 shrink-0">
+<svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 2c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.5-3 1.5-4.5C9.5 7 10.5 8 12 8c0-2 0-4 0-6z" fill="currentColor" fill-opacity="0.25"></path>
+<path d="M4 13c2.5-1 5-.5 8 2 3-2.5 5.5-3 8-2-1.5 3-4 5-8 7-4-2-6.5-4-8-7z"></path>
+<path d="M12 15v7"></path>
+</svg>
+</div>
+<div>
+<span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900 leading-none">NETVERSE</span>
+<span class="block text-[11px] font-medium text-slate-500 mt-0.5">Network • Technology • Knowledge</span>
+</div>
+</button>
+<div class="hidden xl:flex items-center gap-1.5">
+<button class="nav-item px-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-brand-soft hover:text-brand-primary transition" data-nav="beranda" onclick="navigate('beranda')">Beranda</button>
+<button class="nav-item px-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-brand-soft hover:text-brand-primary transition" data-nav="komputer" onclick="navigate('komputer')">Komputer</button>
+<button class="nav-item px-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-brand-soft hover:text-brand-primary transition" data-nav="jaringan" onclick="navigate('jaringan')">Jaringan</button>
+<button class="nav-item px-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-brand-soft hover:text-brand-primary transition" data-nav="arduino" onclick="navigate('arduino')">Arduino &amp; IoT</button>
+<button class="nav-item px-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-brand-soft hover:text-brand-primary transition" data-nav="materi" onclick="navigate('materi')">Materi</button>
+<button class="nav-item px-3 py-2 rounded-xl text-sm text-slate-600 hover:bg-brand-soft hover:text-brand-primary transition" data-nav="tools" onclick="navigate('tools')">Tools</button>
+<button class="ml-2 px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-sm font-semibold flex items-center gap-2 shadow-sm shadow-blue-500/20 transition" data-nav="admin" onclick="navigate('admin')">
+<i class="w-4 h-4" data-lucide="shield-check"></i>
+<span>Admin</span>
+</button>
+</div>
+<div class="flex items-center gap-2 xl:hidden">
+<button class="px-3 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold flex items-center gap-1.5" onclick="navigate('admin')">
+<i class="w-4 h-4" data-lucide="shield-check"></i>
+<span>Admin</span>
+</button>
+<button class="p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50" onclick="toggleMobileSidebar()">
+<i class="w-5 h-5" data-lucide="menu"></i>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6">
+<!-- Desktop Sidebar (11 Menu Utama) -->
+<aside class="hidden lg:block w-64 shrink-0">
+<div class="soft-card p-3 sticky top-24">
+<p class="px-3 pt-2 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">11 Menu Utama</p>
+<nav class="space-y-1" id="desktopSidebarNav"></nav>
+<div class="mt-4 p-3 rounded-xl bg-brand-soft border border-blue-100">
+<div class="flex items-center gap-2 text-brand-primary font-semibold text-xs mb-1">
+<i class="w-4 h-4" data-lucide="activity"></i>
+<span>Statistik Pengunjung</span>
+</div>
+<p class="text-xs text-slate-600">Total kunjungan: <strong class="text-slate-900" id="sidebarTotalVisits">0</strong></p>
+<p class="text-xs text-slate-600">Hari ini: <strong class="text-slate-900" id="sidebarTodayVisits">0</strong></p>
+</div>
+</div>
+</aside>
+<!-- Mobile Drawer -->
+<div class="fixed inset-0 z-50 hidden lg:hidden" id="mobileDrawer">
+<div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleMobileSidebar()"></div>
+<div class="relative w-72 max-w-[85vw] bg-white h-full shadow-2xl p-4 flex flex-col overflow-y-auto">
+<div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+<span class="font-extrabold text-slate-900">NETVERSE</span>
+<button class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600" onclick="toggleMobileSidebar()">
+<i class="w-5 h-5" data-lucide="x"></i>
+</button>
+</div>
+<nav class="space-y-1 flex-1" id="mobileSidebarNav"></nav>
+</div>
+</div>
+<!-- Content Area -->
+<main class="flex-1 min-w-0 fade-in" id="appContent"></main>
+</div>
+<!-- Professional Multi-Column Footer -->
+<footer class="mt-14 bg-[#F8FAFC] border-t border-slate-200/90">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<!-- Brand Header Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 pb-10 border-b border-slate-200/80">
+<!-- Brand & Identity -->
+<div class="sm:col-span-2 lg:col-span-1 space-y-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F2A5F] via-[#1D64C8] to-[#38BDF8] text-white flex items-center justify-center shadow-sm shrink-0">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 2c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.5-3 1.5-4.5C9.5 7 10.5 8 12 8c0-2 0-4 0-6z" fill="currentColor" fill-opacity="0.25"></path>
+<path d="M4 13c2.5-1 5-.5 8 2 3-2.5 5.5-3 8-2-1.5 3-4 5-8 7-4-2-6.5-4-8-7z"></path>
+<path d="M12 15v7"></path>
+</svg>
+</div>
+<div>
+<span class="block text-sm font-extrabold text-slate-900 leading-none">NETVERSE</span>
+<span class="block text-[10px] font-medium text-brand-primary mt-0.5">Network • Technology • Knowledge</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 leading-relaxed">
+            Platform katalog perangkat, materi pembelajaran, dan panduan praktik Teknik Komputer dan Jaringan.
+          </p>
+</div>
+<!-- 1. EXPLORE -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">EXPLORE</h4>
+<ul class="space-y-2 text-xs text-slate-600">
+<li><button class="hover:text-brand-primary transition" onclick="navigate('beranda')">Beranda</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="jumpToCategory('all')">Katalog</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="navigate('perpustakaan')">Perpustakaan</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="navigate('materi')">Materi</button></li>
+</ul>
+</div>
+<!-- 2. TECHNOLOGY -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">TECHNOLOGY</h4>
+<ul class="space-y-2 text-xs text-slate-600">
+<li><button class="hover:text-brand-primary transition" onclick="jumpToCategory('Komponen PC')">Komponen PC</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="jumpToCategory('Komponen Laptop')">Komponen Laptop</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="jumpToCategory('Kabel &amp; Konektor')">Kabel &amp; Konektor</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="jumpToCategory('Peralatan Jaringan')">Peralatan Jaringan</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="jumpToCategory('Elektronika &amp; Arduino')">Elektronika &amp; Arduino</button></li>
+</ul>
+</div>
+<!-- 3. LEARNING -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">LEARNING</h4>
+<ul class="space-y-2 text-xs text-slate-600">
+<li><button class="hover:text-brand-primary transition" onclick="navigate('tutorial')">Tutorial Praktik</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="navigate('diagnostik')">Troubleshooting</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="navigate('tools')">Tools &amp; Utilitas</button></li>
+</ul>
+</div>
+<!-- 4. ABOUT NETVERSE -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">ABOUT NETVERSE</h4>
+<ul class="space-y-2 text-xs text-slate-600">
+<li><button class="hover:text-brand-primary transition" onclick="navigate('beranda'); setTimeout(()=&gt;document.getElementById('intro-section')?.scrollIntoView({behavior:'smooth'}), 150)">Tentang Kami</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="navigate('beranda'); setTimeout(()=&gt;document.getElementById('features-section')?.scrollIntoView({behavior:'smooth'}), 150)">Tujuan Website</button></li>
+<li><button class="hover:text-brand-primary transition" onclick="navigate('beranda'); setTimeout(()=&gt;document.getElementById('school-section')?.scrollIntoView({behavior:'smooth'}), 150)">Pengembang</button></li>
+</ul>
+</div>
+<!-- 5. SCHOOL INFORMATION -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">SCHOOL INFORMATION</h4>
+<ul class="space-y-2 text-xs text-slate-600">
+<li class="font-semibold text-slate-800">SMK Negeri 1 Wonorejo</li>
+<li>Program Keahlian Teknik Komputer dan Jaringan</li>
+<li>Kelas XI TKJ 1</li>
+</ul>
+</div>
+</div>
+<!-- Developer & Copyright Bar -->
+<div class="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
+<div class="space-y-0.5">
+<p class="font-bold text-slate-800">NETVERSE — <span class="font-medium text-brand-primary">Network • Technology • Knowledge</span></p>
+<p>Dikembangkan oleh: <strong class="text-slate-700">Siswa Kelas XI TKJ 1</strong>, <strong class="text-slate-700">SMK Negeri 1 Wonorejo</strong>, Program Keahlian Teknik Komputer dan Jaringan (TKJ).</p>
+</div>
+<p class="shrink-0 font-medium text-slate-600">© 2026 NETVERSE. Educational Technology Project.</p>
+</div>
+</div>
+</footer>
+<!-- Detail Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-4" id="detailModal">
+<div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeModal()"></div>
+<div class="relative bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto z-10 fade-in">
+<div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-6 py-4 flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900" id="modalHeaderTitle">Detail Informasi</h3>
+<button class="p-2 rounded-xl hover:bg-slate-100 text-slate-500" onclick="closeModal()">
+<i class="w-5 h-5" data-lucide="x"></i>
+</button>
+</div>
+<div class="p-6" id="modalBody"></div>
+</div>
+</div>
+<!-- Toast -->
+<div class="fixed bottom-5 right-5 z-50 hidden" id="toast">
+<div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+<i class="w-4 h-4 text-emerald-400" data-lucide="check-circle-2"></i>
+<span id="toastMsg">Berhasil</span>
+</div>
+</div>
+<!-- Firebase SDK (Module) — Firestore, Storage & Auth -->
+
+
+<script src="./js/tailwind-config.js"></script><script src="./js/pdf-config.js"></script><script src="./js/firebase-config.js"></script><script src="./js/firebase.js" type="module"></script><script src="./js/app.js"></script></body>
+</html>

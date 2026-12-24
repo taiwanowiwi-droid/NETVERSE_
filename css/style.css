@@ -1,0 +1,210 @@
+
+    body {
+      background-color: #F4F7FC;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px -5px rgba(40, 120, 229, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.75);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .soft-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -10px rgba(40, 120, 229, 0.15), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+    }
+    .nav-item.active {
+      background-color: #EBF3FE;
+      color: #2878E5;
+      font-weight: 600;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F6FF 45%, #E0EEFF 100%);
+    }
+    /* Custom Soft UI Select */
+    select.soft-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232878E5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1rem;
+      padding-right: 2.5rem;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F4F7FC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* =====================================================================
+       SISTEM ANIMASI INTERAKSI NETVERSE (150–300ms, GPU-friendly transform/opacity)
+       ===================================================================== */
+    :root {
+      --nv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --nv-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 1. Efek Navigasi Halaman (Fade-in + Slide-up ringan) */
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: pageEnter 260ms var(--nv-ease) both;
+    }
+
+    /* 2. Efek Klik Menu (Bounce + Micro-shake + Flash warna sesaat) */
+    @keyframes menuClickShake {
+      0% { transform: scale(0.96) translateX(0); }
+      25% { transform: scale(1.02) translateX(-1.5px); }
+      50% { transform: scale(0.99) translateX(1.5px); }
+      75% { transform: scale(1.01) translateX(-0.8px); }
+      100% { transform: scale(1) translateX(0); }
+    }
+    @keyframes btnBouncePress {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.94); }
+      70% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .is-click-anim {
+      animation: menuClickShake 280ms var(--nv-bounce);
+    }
+    .is-btn-bounce {
+      animation: btnBouncePress 220ms var(--nv-bounce);
+    }
+
+    /* 3. Transisi Dasar Menu & Tombol */
+    .nav-item {
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms var(--nv-ease), background-color 200ms var(--nv-ease), color 200ms var(--nv-ease), box-shadow 200ms var(--nv-ease);
+    }
+    .nav-item svg, .nav-item i {
+      transition: transform 220ms var(--nv-bounce);
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 3px;
+      border-radius: 999px;
+      background-color: #2878E5;
+      transition: opacity 200ms var(--nv-ease);
+    }
+    button:not(.nav-item) {
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms var(--nv-ease), background-color 180ms var(--nv-ease), border-color 180ms var(--nv-ease), box-shadow 180ms var(--nv-ease), color 180ms var(--nv-ease);
+    }
+    /* Efek sentuhan (active) untuk HP & Desktop */
+    button:active, .nav-item:active {
+      transform: scale(0.95);
+    }
+    .soft-card:active {
+      transform: scale(0.985);
+    }
+
+    /* 4. Efek Hover Khusus Perangkat yang Mendukung Hover */
+    @media (hover: hover) and (pointer: fine) {
+      .nav-item:hover {
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 6px 14px -4px rgba(40, 120, 229, 0.16);
+      }
+      .nav-item:hover svg, .nav-item:hover i {
+        transform: translateX(2px) scale(1.1);
+      }
+      button:not(.nav-item):hover {
+        transform: translateY(-1.5px);
+      }
+      .soft-card-hover:hover img {
+        transform: scale(1.05);
+      }
+    }
+
+    /* 5. Efek Kartu Katalog (Zoom Gambar + Ripple Gelombang) */
+    .soft-card-hover {
+      position: relative;
+      overflow: hidden;
+      transition: transform 240ms var(--nv-ease), box-shadow 240ms var(--nv-ease), border-color 240ms var(--nv-ease);
+    }
+    .soft-card-hover img {
+      transition: transform 300ms var(--nv-ease);
+      will-change: transform;
+    }
+    .nv-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      transform: scale(0);
+      background: rgba(40, 120, 229, 0.22);
+      pointer-events: none;
+      animation: nvRippleAnim 450ms var(--nv-ease) forwards;
+    }
+    @keyframes nvRippleAnim {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* 6. Animasi Modal & Sidebar Mobile (Slide) */
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #detailModal:not(.hidden) > .relative {
+      animation: modalPopIn 240ms var(--nv-ease) both;
+    }
+    @keyframes drawerSlideIn {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+    #mobileDrawer:not(.hidden) > .relative {
+      animation: drawerSlideIn 240ms var(--nv-ease) both;
+    }
+
+    /* 7. Animasi Loading Ringan untuk Tombol */
+    .nv-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: nvSpin 0.65s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes nvSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 8. Aksesibilitas: Hormati prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .animate-float {
+        animation: none !important;
+      }
+    }
+  
