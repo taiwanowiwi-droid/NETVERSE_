@@ -1424,7 +1424,7 @@
               <p class="text-sm text-blue-100 leading-relaxed">Masuk untuk memantau riwayat kunjungan pengunjung serta mengelola barang katalog dan modul perpustakaan.</p>
               <div class="mt-4 p-3 rounded-xl bg-white/10 text-xs space-y-1">
                 <p><strong>Username:</strong> admin</p>
-                <p><strong>Password:</strong> tkjadmin123</p>
+                <p><strong>Password:</strong> tkjadmin233</p>
               </div>
             </div>
             <div class="md:col-span-7 p-8 bg-white">
