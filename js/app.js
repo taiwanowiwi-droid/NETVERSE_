@@ -1492,7 +1492,7 @@
                   <option value="all">Semua Kategori</option>
                   ${TKJ_CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
                 </select>
-                <button onclick="openCatalogFormModal()" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold flex items-center gap-1.5">
+                <button type="button" onclick="openCatalogFormModal()" class="px-4 py-2 rounded-xl ...">
                   <i data-lucide="plus" class="w-4 h-4"></i> Tambah Barang
                 </button>
               </div>
@@ -1581,8 +1581,8 @@
           <td class="py-2.5 pr-4 font-medium text-slate-900">${item.name}</td>
           <td class="py-2.5 pr-4"><span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-primary font-semibold">${item.category}</span></td>
           <td class="py-2.5 text-right space-x-2 whitespace-nowrap">
-            <button onclick="openCatalogFormModal('${item.id}')" class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-primary text-xs font-semibold hover:bg-blue-100">Edit</button>
-            <button onclick="deleteCatalogItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">Hapus</button>
+            <button type="button" onclick="openCatalogFormModal('${item.id}')" class="px-2.5 py-1 rounded-lg ...">
+            <button type="button" onclick="deleteCatalogItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">
           </td>
         </tr>
       `).join('');
