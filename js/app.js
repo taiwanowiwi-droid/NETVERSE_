@@ -1444,7 +1444,7 @@
                 </div>
                 <div>
                   <label class="text-xs font-semibold text-slate-600">Password</label>
-                  <input id="loginPass" type="password" required value="tkjadmin123" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-primary" />
+                  <input id="loginPass" type="password" required value="tkjadmin111" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-primary" />
                 </div>
                 <p id="loginErr" class="text-xs text-red-600 hidden"></p>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white font-semibold text-sm transition shadow-sm">
