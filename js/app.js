@@ -1,5 +1,4 @@
-
-    // =========================================================================
+// =========================================================================
     // 1. DEFINISI 11 MENU UTAMA
     // =========================================================================
     const MENUS = [
@@ -69,6 +68,14 @@
     // Helper fallback placeholder visual bersih
     function makePlaceholder(text) {
       return `https://placehold.co/800x500/EBF3FE/2878E5?text=${encodeURIComponent(text)}`;
+    }
+
+    function escapeHtmlAttr(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     // =========================================================================
@@ -464,7 +471,7 @@
           isOnlineLibrarySynced = true;
           if (currentPage === 'perpustakaan') renderPerpustakaan(document.getElementById('appContent'));
           if (currentPage === 'admin' && isAdminLoggedIn) renderAdminLibraryTable();
-          lucide.createIcons();
+          if (window.lucide) lucide.createIcons();
         }
       } catch (err) {
         console.warn('Mode fallback lokal aktif (API Vercel belum tersedia):', err.message);
@@ -1424,7 +1431,7 @@
               <p class="text-sm text-blue-100 leading-relaxed">Masuk untuk memantau riwayat kunjungan pengunjung serta mengelola barang katalog dan modul perpustakaan.</p>
               <div class="mt-4 p-3 rounded-xl bg-white/10 text-xs space-y-1">
                 <p><strong>Username:</strong> admin</p>
-                <p><strong>Password:</strong></p>
+                <p><strong>Password:</strong> tkjadmin123</p>
               </div>
             </div>
             <div class="md:col-span-7 p-8 bg-white">
@@ -1437,7 +1444,7 @@
                 </div>
                 <div>
                   <label class="text-xs font-semibold text-slate-600">Password</label>
-                  <input id="loginPass" type="password" required value="0001000" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-primary" />
+                  <input id="loginPass" type="password" required value="tkjadmin123" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-primary" />
                 </div>
                 <p id="loginErr" class="text-xs text-red-600 hidden"></p>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white font-semibold text-sm transition shadow-sm">
@@ -1492,8 +1499,8 @@
                   <option value="all">Semua Kategori</option>
                   ${TKJ_CATEGORIES.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
                 </select>
-                <button type="button" onclick="openCatalogFormModal()" class="px-4 py-2 rounded-xl ...">
-                  <i data-lucide="plus" class="w-4 h-4"></i> Tambah Barang
+                <button type="button" onclick="openCatalogFormModal()" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                  <i data-lucide="plus" class="w-4 h-4 shrink-0"></i> Tambah Barang
                 </button>
               </div>
             </div>
@@ -1503,7 +1510,7 @@
                   <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
                     <th class="py-2 pr-4">Nama Barang</th>
                     <th class="py-2 pr-4">Kategori</th>
-                    <th class="py-2 text-right">Aksi</th>
+                    <th class="py-2 text-right whitespace-nowrap">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="adminCatalogBody" class="divide-y divide-slate-100"></tbody>
@@ -1518,8 +1525,8 @@
                 <h2 class="text-lg font-bold text-slate-900">Manajemen Perpustakaan Digital (Modul &amp; URL PDF)</h2>
                 <p class="text-xs text-slate-500">Kelola judul buku/modul dan tempelkan URL PDF langsung atau link Google Drive untuk masing-masing modul.</p>
               </div>
-              <button onclick="openLibraryFormModal()" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i> Tambah Modul
+              <button type="button" onclick="openLibraryFormModal()" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-hover text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0"></i> Tambah Modul
               </button>
             </div>
             <div class="overflow-x-auto">
@@ -1529,7 +1536,7 @@
                     <th class="py-2 pr-4">Judul Modul</th>
                     <th class="py-2 pr-4">Kelas &amp; Format</th>
                     <th class="py-2 pr-4">Status PDF</th>
-                    <th class="py-2 text-right">Aksi</th>
+                    <th class="py-2 text-right whitespace-nowrap">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="adminLibraryBody" class="divide-y divide-slate-100"></tbody>
@@ -1565,6 +1572,7 @@
       `;
       renderAdminTable();
       renderAdminLibraryTable();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderAdminTable() {
@@ -1574,18 +1582,64 @@
       const rows = filterCat === 'all' ? catalogData : catalogData.filter(i => i.category === filterCat);
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">Belum ada barang pada kategori ini.</td></tr>`;
+        if (window.lucide) lucide.createIcons();
         return;
       }
       tbody.innerHTML = rows.map(item => `
         <tr>
           <td class="py-2.5 pr-4 font-medium text-slate-900">${item.name}</td>
-          <td class="py-2.5 pr-4"><span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-primary font-semibold">${item.category}</span></td>
-          <td class="py-2.5 text-right space-x-2 whitespace-nowrap">
-            <button type="button" onclick="openCatalogFormModal('${item.id}')" class="px-2.5 py-1 rounded-lg ...">
-            <button type="button" onclick="deleteCatalogItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">
+          <td class="py-2.5 pr-4"><span class="text-xs px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-primary font-semibold whitespace-nowrap">${item.category}</span></td>
+          <td class="py-2.5 text-right whitespace-nowrap">
+            <div class="inline-flex items-center justify-end gap-2 shrink-0">
+              <button type="button" onclick="openCatalogFormModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-brand-soft text-brand-primary text-xs font-semibold hover:bg-blue-100 whitespace-nowrap shrink-0">Edit</button>
+              <button type="button" onclick="deleteCatalogItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 whitespace-nowrap shrink-0">Hapus</button>
+            </div>
           </td>
         </tr>
       `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCatalogFormModal(editId = null) {
+      const existing = editId ? catalogData.find(i => i.id === editId) : null;
+      const defaultImg = existing?.image || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';
+      openModal(existing ? 'Edit Barang Katalog' : 'Tambah Barang Baru', `
+        <form onsubmit="saveCatalogForm(event, '${editId || ''}')" class="space-y-3 text-sm">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Nama Barang</label>
+            <input id="fName" type="text" required value="${escapeHtmlAttr(existing?.name || '')}" placeholder="Contoh: Kabel LAN Cat6" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Kategori (8 Kategori Utama)</label>
+            <select id="fCategory" class="soft-select w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-primary">
+              ${TKJ_CATEGORIES.map(c => `<option value="${escapeHtmlAttr(c.name)}" ${existing?.category === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">URL Gambar</label>
+            <input id="fImage" type="url" required value="${escapeHtmlAttr(defaultImg)}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Fungsi &amp; Deskripsi</label>
+            <textarea id="fDesc" required rows="2" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary">${existing?.description || ''}</textarea>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Cara Kerja</label>
+            <textarea id="fWork" required rows="2" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary">${existing?.howItWorks || ''}</textarea>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Spesifikasi</label>
+            <input id="fSpecs" type="text" required value="${escapeHtmlAttr(existing?.specs || '')}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Kegunaan</label>
+            <input id="fUsage" type="text" required value="${escapeHtmlAttr(existing?.usage || '')}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+          </div>
+          <button type="submit" class="w-full mt-2 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white font-semibold transition">
+            Simpan Data
+          </button>
+        </form>
+      `);
     }
 
     function renderAdminLibraryTable() {
@@ -1593,6 +1647,7 @@
       if (!tbody) return;
       if (!libraryData.length) {
         tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">Belum ada modul di Perpustakaan Digital.</td></tr>`;
+        if (window.lucide) lucide.createIcons();
         return;
       }
       tbody.innerHTML = libraryData.map(lib => {
@@ -1604,22 +1659,25 @@
               <p class="font-medium text-slate-900">${lib.title}</p>
               <p class="text-[11px] text-slate-500">${lib.category || 'Umum'}${lib.localFileName ? ` • ${lib.localFileName}` : ''}</p>
             </td>
-            <td class="py-2.5 pr-4 text-xs text-slate-600">${lib.level} • ${lib.format || 'PDF'} (${lib.pages || '-'} Hal)</td>
-            <td class="py-2.5 pr-4">
+            <td class="py-2.5 pr-4 text-xs text-slate-600 whitespace-nowrap">${lib.level} • ${lib.format || 'PDF'} (${lib.pages || '-'} Hal)</td>
+            <td class="py-2.5 pr-4 whitespace-nowrap">
               ${hasLocal
                 ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">PDF Upload Lokal</span>`
                 : hasUrl
                   ? `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-50 text-brand-primary border border-blue-200 font-semibold">URL PDF Aktif</span>`
                   : `<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium">Belum Diisi</span>`}
             </td>
-            <td class="py-2.5 text-right space-x-1.5 whitespace-nowrap">
-              <button onclick="openPdfReader('${lib.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Pratinjau PDF</button>
-              <button onclick="openLibraryFormModal('${lib.id}')" class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand-primary text-xs font-semibold hover:bg-blue-100">Edit</button>
-              <button onclick="deleteLibraryItem('${lib.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">Hapus Modul</button>
+            <td class="py-2.5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-1.5 shrink-0">
+                <button type="button" onclick="openPdfReader('${lib.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 whitespace-nowrap shrink-0">Pratinjau PDF</button>
+                <button type="button" onclick="openLibraryFormModal('${lib.id}')" class="px-3 py-1.5 rounded-lg bg-brand-soft text-brand-primary text-xs font-semibold hover:bg-blue-100 whitespace-nowrap shrink-0">Edit</button>
+                <button type="button" onclick="deleteLibraryItem('${lib.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100 whitespace-nowrap shrink-0">Hapus Modul</button>
+              </div>
             </td>
           </tr>
         `;
       }).join('');
+      if (window.lucide) lucide.createIcons();
     }
 
     function openLibraryFormModal(editId = null) {
@@ -1628,26 +1686,26 @@
         <form onsubmit="saveLibraryForm(event, '${editId || ''}')" class="space-y-3 text-sm">
           <div>
             <label class="text-xs font-semibold text-slate-600">1. Judul Buku / Modul</label>
-            <input id="libTitle" required value="${existing?.title || ''}" placeholder="Contoh: Modul Subnetting IPv4 Lengkap" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+            <input id="libTitle" required value="${escapeHtmlAttr(existing?.title || '')}" placeholder="Contoh: Modul Subnetting IPv4 Lengkap" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="text-xs font-semibold text-slate-600">2. Kategori</label>
-              <input id="libCategory" required value="${existing?.category || 'Jaringan'}" placeholder="Jaringan / Hardware / IoT" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+              <input id="libCategory" required value="${escapeHtmlAttr(existing?.category || 'Jaringan')}" placeholder="Jaringan / Hardware / IoT" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">3. Tingkat Kelas</label>
-              <input id="libLevel" required value="${existing?.level || 'Kelas XI'}" placeholder="Kelas X / XI / XII" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+              <input id="libLevel" required value="${escapeHtmlAttr(existing?.level || 'Kelas XI')}" placeholder="Kelas X / XI / XII" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="text-xs font-semibold text-slate-600">4. Format Dokumen</label>
-              <input id="libFormat" required value="${existing?.format || 'PDF'}" placeholder="PDF" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+              <input id="libFormat" required value="${escapeHtmlAttr(existing?.format || 'PDF')}" placeholder="PDF" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
             </div>
             <div>
               <label class="text-xs font-semibold text-slate-600">5. Jumlah Halaman</label>
-              <input id="libPages" type="number" min="1" required value="${existing?.pages || ''}" placeholder="Contoh: 120" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+              <input id="libPages" type="number" min="1" required value="${escapeHtmlAttr(existing?.pages || '')}" placeholder="Contoh: 120" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
             </div>
           </div>
           <div>
@@ -1665,7 +1723,7 @@
           </div>
           <div>
             <label class="text-xs font-semibold text-slate-600">7B. Atau URL PDF Eksternal (Opsional)</label>
-            <input id="libPdfUrl" type="url" value="${existing?.pdfUrl || ''}" placeholder="https://contoh.com/modul.pdf" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
+            <input id="libPdfUrl" type="url" value="${escapeHtmlAttr(existing?.pdfUrl || '')}" placeholder="https://contoh.com/modul.pdf" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary" />
             <p class="text-[11px] text-slate-400 mt-1">Gunakan jika file berada di server yang mengizinkan akses PDF.js (CORS).</p>
           </div>
           <p id="libFormErr" class="text-xs text-red-600 hidden"></p>
@@ -1822,7 +1880,7 @@
       saveLibrary();
       closeModal();
       renderAdminLibraryTable();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     async function deleteLibraryItem(id) {
@@ -1849,7 +1907,7 @@
       saveLibrary();
       showToast('Modul berhasil dihapus');
       renderAdminLibraryTable();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     async function handleAdminLogin(e) {
@@ -1899,126 +1957,6 @@
       navigate('admin');
     }
 
-function openCatalogFormModal(editId = null) {
-  const existing = editId
-    ? catalogData.find(item => String(item.id) === String(editId))
-    : null;
-
-  if (editId && !existing) {
-    showToast('Data barang tidak ditemukan.');
-    return;
-  }
-
-  const escapeHtml = (value) =>
-    String(value ?? '').replace(/[&<>"']/g, char => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[char]));
-
-  const categoryOptions = TKJ_CATEGORIES.map(category => `
-    <option value="${escapeHtml(category.name)}"
-      ${existing?.category === category.name ? 'selected' : ''}>
-      ${escapeHtml(category.name)}
-    </option>
-  `).join('');
-
-  openModal(
-    existing ? 'Edit Barang' : 'Tambah Barang Baru',
-    `
-      <form id="catalogItemForm" class="space-y-3 text-sm">
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            Nama Barang
-          </label>
-          <input id="fName" type="text" required
-            value="${escapeHtml(existing?.name)}"
-            placeholder="Masukkan nama barang"
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary">
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            Kategori (8 Kategori Utama)
-          </label>
-          <select id="fCategory" required
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white">
-            ${categoryOptions}
-          </select>
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            URL Gambar
-          </label>
-          <input id="fImage" type="url"
-            value="${escapeHtml(existing?.image)}"
-            placeholder="https://contoh.com/gambar.jpg"
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            Fungsi & Deskripsi
-          </label>
-          <textarea id="fDesc" rows="3"
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">${escapeHtml(existing?.description)}</textarea>
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            Cara Kerja
-          </label>
-          <textarea id="fWork" rows="3"
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">${escapeHtml(existing?.howItWorks)}</textarea>
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            Spesifikasi
-          </label>
-          <input id="fSpecs" type="text"
-            value="${escapeHtml(existing?.specs)}"
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-600">
-            Kegunaan
-          </label>
-          <input id="fUsage" type="text"
-            value="${escapeHtml(existing?.usage)}"
-            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
-        </div>
-
-        <div class="flex gap-2 pt-2">
-          <button type="submit"
-            class="flex-1 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white font-semibold">
-            ${existing ? 'Simpan Perubahan' : 'Simpan Data'}
-          </button>
-
-          <button type="button" onclick="closeModal()"
-            class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold">
-            Batal
-          </button>
-        </div>
-
-      </form>
-    `
-  );
-
-  const form = document.getElementById('catalogItemForm');
-
-  if (form) {
-    form.addEventListener('submit', event => {
-      saveCatalogForm(event, existing?.id || '');
-    });
-  }
-}
-
     async function saveCatalogForm(e, editId) {
       e.preventDefault();
       const payload = {
@@ -2049,7 +1987,7 @@ function openCatalogFormModal(editId = null) {
       saveCatalog();
       closeModal();
       renderAdminTable();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     async function deleteCatalogItem(id) {
@@ -2065,7 +2003,7 @@ function openCatalogFormModal(editId = null) {
       saveCatalog();
       showToast('Barang berhasil dihapus');
       renderAdminTable();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function initFirebaseSync() {
@@ -2084,7 +2022,7 @@ function openCatalogFormModal(editId = null) {
             saveLibrary();
             if (currentPage === 'perpustakaan') renderPerpustakaan(document.getElementById('appContent'));
             if (currentPage === 'admin' && isAdminLoggedIn) renderAdminLibraryTable();
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
           }
         },
         (items) => {
@@ -2153,4 +2091,3 @@ function openCatalogFormModal(editId = null) {
         }
       }, { passive: true });
     }
-  
