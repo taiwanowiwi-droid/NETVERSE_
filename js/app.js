@@ -2053,42 +2053,9 @@ function openCatalogFormModal(editId = null) {
     }
 
     async function deleteCatalogItem(id) {
-  const target = catalogData.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!target) {
-    showToast('Data barang tidak ditemukan.');
-    return;
-  }
-
-  const confirmed = confirm(
-    `Yakin ingin menghapus barang "${target.name}"?`
-  );
-
-  if (!confirmed) return;
-
-  if (window.NETVERSE_FB?.isReady() &&
-      window.NETVERSE_FB.isAdmin()) {
-    try {
-      await window.NETVERSE_FB.deleteCatalogItem(id);
-    } catch (err) {
-      showToast('Gagal menghapus dari Firestore: ' + err.message);
-      return;
-    }
-  }
-
-  catalogData = catalogData.filter(
-    item => String(item.id) !== String(id)
-  );
-
-  saveCatalog();
-  showToast('Barang berhasil dihapus.');
-  renderAdminTable();
-
-  if (window.lucide) lucide.createIcons();
-}
-        await window.NETVERSE_FB.deleteCatalogItem(id);
+      if (window.NETVERSE_FB?.isReady() && window.NETVERSE_FB.isAdmin()) {
+        try {
+          await window.NETVERSE_FB.deleteCatalogItem(id);
         } catch (err) {
           showToast('Gagal menghapus dari Firestore: ' + err.message);
           return;
