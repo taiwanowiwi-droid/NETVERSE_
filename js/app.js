@@ -1898,6 +1898,127 @@
       showToast('Anda telah keluar dari Admin');
       navigate('admin');
     }
+
+function openCatalogFormModal(editId = null) {
+  const existing = editId
+    ? catalogData.find(item => String(item.id) === String(editId))
+    : null;
+
+  if (editId && !existing) {
+    showToast('Data barang tidak ditemukan.');
+    return;
+  }
+
+  const escapeHtml = (value) =>
+    String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char]));
+
+  const categoryOptions = TKJ_CATEGORIES.map(category => `
+    <option value="${escapeHtml(category.name)}"
+      ${existing?.category === category.name ? 'selected' : ''}>
+      ${escapeHtml(category.name)}
+    </option>
+  `).join('');
+
+  openModal(
+    existing ? 'Edit Barang' : 'Tambah Barang Baru',
+    `
+      <form id="catalogItemForm" class="space-y-3 text-sm">
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            Nama Barang
+          </label>
+          <input id="fName" type="text" required
+            value="${escapeHtml(existing?.name)}"
+            placeholder="Masukkan nama barang"
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-primary">
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            Kategori (8 Kategori Utama)
+          </label>
+          <select id="fCategory" required
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 bg-white">
+            ${categoryOptions}
+          </select>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            URL Gambar
+          </label>
+          <input id="fImage" type="url"
+            value="${escapeHtml(existing?.image)}"
+            placeholder="https://contoh.com/gambar.jpg"
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            Fungsi & Deskripsi
+          </label>
+          <textarea id="fDesc" rows="3"
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">${escapeHtml(existing?.description)}</textarea>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            Cara Kerja
+          </label>
+          <textarea id="fWork" rows="3"
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">${escapeHtml(existing?.howItWorks)}</textarea>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            Spesifikasi
+          </label>
+          <input id="fSpecs" type="text"
+            value="${escapeHtml(existing?.specs)}"
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-600">
+            Kegunaan
+          </label>
+          <input id="fUsage" type="text"
+            value="${escapeHtml(existing?.usage)}"
+            class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200">
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-hover text-white font-semibold">
+            ${existing ? 'Simpan Perubahan' : 'Simpan Data'}
+          </button>
+
+          <button type="button" onclick="closeModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+            Batal
+          </button>
+        </div>
+
+      </form>
+    `
+  );
+
+  const form = document.getElementById('catalogItemForm');
+
+  if (form) {
+    form.addEventListener('submit', event => {
+      saveCatalogForm(event, existing?.id || '');
+    });
+  }
+}
+
     async function saveCatalogForm(e, editId) {
       e.preventDefault();
       const payload = {
